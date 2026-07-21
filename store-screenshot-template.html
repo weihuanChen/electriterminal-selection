@@ -1,0 +1,646 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Electri Terminal Calculator Store Screenshot</title>
+    <style>
+      :root {
+        --ink: #111827;
+        --paper: #ffffff;
+        --muted: #4b5563;
+        --quiet: #6b7280;
+        --bg: #ffffff;
+        --panel: #ffffff;
+        --panel-2: #f9fafb;
+        --line: #e5e7eb;
+        --line-2: #ffd7a8;
+        --accent: #fe6e00;
+        --accent-strong: #e05100;
+        --amber: #f59e0b;
+        --red: #ef4444;
+        --blue: #2f79dc;
+        --yellow: #f5c947;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        width: 1280px;
+        height: 800px;
+        margin: 0;
+        overflow: hidden;
+        background:
+          linear-gradient(90deg, rgba(17, 24, 39, 0.035) 1px, transparent 1px),
+          linear-gradient(rgba(17, 24, 39, 0.035) 1px, transparent 1px),
+          radial-gradient(circle at 12% 0%, rgba(254, 110, 0, 0.12), transparent 38%),
+          linear-gradient(135deg, #ffffff 0%, #fff7ed 46%, #f9fafb 100%);
+        background-size: 40px 40px, 40px 40px, auto;
+        color: var(--ink);
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        letter-spacing: -0.01em;
+      }
+
+      body::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background:
+          linear-gradient(125deg, rgba(254, 110, 0, 0.08), transparent 34%),
+          linear-gradient(315deg, rgba(255, 247, 237, 0.7), transparent 44%);
+        pointer-events: none;
+      }
+
+      .stage {
+        position: relative;
+        width: 1280px;
+        height: 800px;
+        padding: 58px 70px;
+      }
+
+      .stage::after {
+        content: "";
+        position: absolute;
+        left: 70px;
+        right: 70px;
+        bottom: 48px;
+        height: 1px;
+        background: linear-gradient(90deg, transparent, rgba(254, 110, 0, 0.32), transparent);
+      }
+
+      .layout {
+        display: grid;
+        grid-template-columns: 1fr 432px;
+        align-items: center;
+        gap: 76px;
+        height: 100%;
+      }
+
+      .copy {
+        align-self: stretch;
+        display: grid;
+        align-content: center;
+      }
+
+      .brand-row {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        margin-bottom: 42px;
+      }
+
+      .brand-row img {
+        width: 54px;
+        height: 54px;
+        border-radius: 8px;
+        background: #ffffff;
+        box-shadow: 0 8px 26px rgba(17, 24, 39, 0.08);
+      }
+
+      .brand-row span {
+        color: var(--accent);
+        font-size: 15px;
+        font-weight: 900;
+        text-transform: uppercase;
+      }
+
+      .kicker {
+        margin: 0 0 16px;
+        color: var(--accent);
+        font-size: 14px;
+        font-weight: 900;
+        text-transform: uppercase;
+      }
+
+      h1 {
+        max-width: 650px;
+        margin: 0;
+        color: var(--ink);
+        font-size: 72px;
+        line-height: 0.95;
+        font-weight: 900;
+      }
+
+      .summary {
+        max-width: 640px;
+        margin: 26px 0 0;
+        color: var(--muted);
+        font-size: 24px;
+        line-height: 1.38;
+        font-weight: 600;
+      }
+
+      .proof-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 12px;
+        width: 650px;
+        margin-top: 46px;
+      }
+
+      .proof {
+        min-height: 92px;
+        border: 1px solid var(--line);
+        background: rgba(255, 255, 255, 0.86);
+        box-shadow: 0 12px 34px rgba(17, 24, 39, 0.05);
+        padding: 15px;
+      }
+
+      .proof strong {
+        display: block;
+        color: var(--ink);
+        font-size: 20px;
+        line-height: 1.1;
+      }
+
+      .proof span {
+        display: block;
+        margin-top: 8px;
+        color: var(--quiet);
+        font-size: 13px;
+        font-weight: 700;
+      }
+
+      .browser-frame {
+        position: relative;
+        display: grid;
+        justify-items: center;
+        align-content: center;
+      }
+
+      .browser-frame::before {
+        content: "";
+        position: absolute;
+        width: 540px;
+        height: 650px;
+        border: 1px solid rgba(254, 110, 0, 0.18);
+        transform: translate(22px, 18px);
+      }
+
+      .popup {
+        position: relative;
+        z-index: 1;
+        width: 390px;
+        min-height: 610px;
+        border: 1px solid var(--line);
+        background:
+          linear-gradient(rgba(17, 24, 39, 0.015) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(17, 24, 39, 0.01) 1px, transparent 1px),
+          linear-gradient(180deg, #ffffff 0%, #f9fafb 100%);
+        background-size: 26px 26px, 26px 26px, auto;
+        padding: 16px;
+        box-shadow: 0 28px 70px rgba(17, 24, 39, 0.16);
+      }
+
+      .popup-head {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 14px;
+      }
+
+      .brand-mini {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .brand-mini img {
+        width: 38px;
+        height: 38px;
+        border-radius: 6px;
+        box-shadow: 0 2px 6px rgba(17, 24, 39, 0.08);
+      }
+
+      .brand-mini strong {
+        display: block;
+        color: var(--ink);
+        font-size: 18px;
+        line-height: 1.05;
+      }
+
+      .brand-mini span {
+        display: block;
+        margin-top: 3px;
+        color: var(--muted);
+        font-size: 11px;
+        font-weight: 800;
+        text-transform: uppercase;
+      }
+
+      .reset {
+        height: 32px;
+        border: 1px solid var(--line);
+        color: var(--muted);
+        background: #ffffff;
+        border-radius: 6px;
+        padding: 8px 10px;
+        font-size: 12px;
+        font-weight: 800;
+      }
+
+      .tabs {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 4px;
+        border: 1px solid var(--line);
+        background: #f3f4f6;
+        padding: 4px;
+        border-radius: 8px;
+      }
+
+      .tab {
+        height: 34px;
+        display: grid;
+        place-items: center;
+        color: var(--quiet);
+        font-size: 12px;
+        font-weight: 900;
+      }
+
+      .tab.active {
+        background: var(--accent);
+        color: #ffffff;
+        border-radius: 5px;
+      }
+
+      .panel {
+        margin-top: 14px;
+        border: 1px solid var(--line);
+        background: #ffffff;
+        border-radius: 8px;
+        padding: 14px;
+        box-shadow: 0 10px 30px rgba(17, 24, 39, 0.05);
+      }
+
+      .label {
+        color: var(--muted);
+        font-size: 12px;
+        font-weight: 900;
+        text-transform: uppercase;
+      }
+
+      .input {
+        margin-top: 8px;
+        height: 46px;
+        border: 1px solid var(--line);
+        background: #ffffff;
+        color: var(--ink);
+        border-radius: 6px;
+        padding: 12px;
+        font-size: 18px;
+        font-weight: 900;
+      }
+
+      .chips {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 7px;
+        margin-top: 11px;
+      }
+
+      .chip {
+        border: 1px solid var(--line);
+        color: var(--muted);
+        background: #ffffff;
+        padding: 7px 10px;
+        border-radius: 999px;
+        font-size: 12px;
+        font-weight: 800;
+      }
+
+      .card {
+        margin-top: 14px;
+        border: 1px solid var(--line);
+        background: var(--panel-2);
+        border-radius: 8px;
+        padding: 12px;
+      }
+
+      .card-head {
+        display: flex;
+        justify-content: space-between;
+        gap: 10px;
+        border-bottom: 1px solid rgba(17, 24, 39, 0.08);
+        padding-bottom: 10px;
+      }
+
+      .eyebrow {
+        margin: 0 0 4px;
+        color: var(--accent);
+        font-size: 10px;
+        font-weight: 900;
+        text-transform: uppercase;
+      }
+
+      .card h2 {
+        margin: 0;
+        color: var(--ink);
+        font-size: 18px;
+        line-height: 1.12;
+      }
+
+      .copy-btn {
+        height: 30px;
+        border: 1px solid rgba(254, 110, 0, 0.3);
+        background: rgba(254, 110, 0, 0.08);
+        color: var(--accent);
+        border-radius: 6px;
+        padding: 7px 11px;
+        font-size: 12px;
+        font-weight: 900;
+      }
+
+      .metrics {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 8px;
+        margin-top: 12px;
+      }
+
+      .metric {
+        border: 1px solid var(--line);
+        background: #ffffff;
+        border-radius: 6px;
+        padding: 9px;
+      }
+
+      .metric span {
+        display: block;
+        color: var(--quiet);
+        font-size: 10px;
+        font-weight: 900;
+        text-transform: uppercase;
+      }
+
+      .metric strong {
+        display: flex;
+        align-items: center;
+        gap: 7px;
+        min-height: 24px;
+        margin-top: 3px;
+        color: var(--ink);
+        font-size: 15px;
+        font-weight: 900;
+      }
+
+      .swatch {
+        width: 14px;
+        height: 14px;
+        border: 1px solid rgba(17, 24, 39, 0.18);
+        border-radius: 50%;
+      }
+
+      .yellow {
+        background: var(--yellow);
+      }
+
+      .red {
+        background: var(--red);
+      }
+
+      .blue {
+        background: var(--blue);
+      }
+
+      .note {
+        margin: 11px 0 0;
+        color: var(--muted);
+        font-size: 12px;
+        line-height: 1.45;
+      }
+
+      .selection-box {
+        margin-top: 18px;
+        border-left: 3px solid var(--accent);
+        background: rgba(254, 110, 0, 0.08);
+        color: var(--ink);
+        padding: 16px 18px;
+        font-size: 20px;
+        font-weight: 800;
+        width: 620px;
+      }
+
+      .context-menu {
+        width: 320px;
+        margin-top: 18px;
+        border: 1px solid var(--line);
+        background: #ffffff;
+        color: var(--ink);
+        box-shadow: 0 20px 50px rgba(17, 24, 39, 0.12);
+        padding: 8px;
+        font-size: 15px;
+        font-weight: 700;
+      }
+
+      .context-menu div {
+        padding: 9px 10px;
+      }
+
+      .context-menu .active-menu {
+        background: var(--accent-bg, #fff7ed);
+        color: var(--accent);
+      }
+    </style>
+  </head>
+  <body>
+    <main class="stage">
+      <section class="layout">
+        <div class="copy">
+          <div class="brand-row">
+            <img src="assets/logo.png" alt="">
+            <span>Electri Terminal Calculator</span>
+          </div>
+          <p class="kicker" id="kicker"></p>
+          <h1 id="title"></h1>
+          <p class="summary" id="summary"></p>
+          <div id="extra"></div>
+          <div class="proof-grid" id="proofGrid"></div>
+        </div>
+        <div class="browser-frame">
+          <section class="popup" id="popup"></section>
+        </div>
+      </section>
+    </main>
+
+    <script>
+      const screens = {
+        wire: {
+          kicker: "Wire size reference",
+          title: "Convert AWG and mm2 without leaving the page.",
+          summary: "Match wire range, terminal color code, and current reference in seconds.",
+          active: "Wire",
+          label: "Wire size",
+          input: "AWG 10",
+          chips: ["AWG 10", "8 mm2", "1/0", "2.63 mm2"],
+          cards: [
+            {
+              eyebrow: "Wire range",
+              title: "AWG 10",
+              metrics: [
+                ["Wire range", "2.63-6.64 mm2"],
+                ["Color code", "Yellow", "yellow"],
+                ["Max current", "48 A"],
+                ["Match type", "Single AWG"]
+              ],
+              note: "Reference only. Confirm final terminal selection against the product specification sheet."
+            }
+          ],
+          proof: [
+            ["AWG", "10 / 1/0 supported"],
+            ["Color", "Yellow, red, blue, black"],
+            ["Copy", "Ready for RFQ notes"]
+          ]
+        },
+        stud: {
+          kicker: "Stud and hole lookup",
+          title: "Check fastener and terminal hole fit quickly.",
+          summary: "Look up inch and metric stud references with practical terminal hole clearance.",
+          active: "Stud",
+          label: "Stud or hole",
+          input: "M6",
+          chips: ["#10", "M6", "1/4\"", "10.5 mm hole"],
+          cards: [
+            {
+              eyebrow: "Stud and hole",
+              title: "1/4\" / 6.0 mm",
+              metrics: [
+                ["Stud size", "1/4\""],
+                ["Stud metric", "6.0 mm"],
+                ["Hole metric", "6.4 mm"],
+                ["Hole inch", ".252 inch"]
+              ],
+              note: "Stud size is the fastener diameter; hole size is the terminal tongue opening."
+            }
+          ],
+          proof: [
+            ["Metric", "M-size input"],
+            ["Inch", "#10 and fractions"],
+            ["Hole", "Nearest match lookup"]
+          ]
+        },
+        reference: {
+          kicker: "Terminal reference tables",
+          title: "Look up terminal and insulation codes instantly.",
+          summary: "Search terminal family codes, insulation materials, crimp structures, and basic dimensions.",
+          active: "Type",
+          label: "Terminal type",
+          input: "ring",
+          chips: ["ring", "FD", "spade", "butt"],
+          cards: [
+            {
+              eyebrow: "Terminal type",
+              title: "Ring Terminals / R",
+              metrics: [
+                ["Code", "R"],
+                ["Insulation ref", "NYD"],
+                ["Wire ref", "1.25"],
+                ["Tongue ref", "3.7"]
+              ],
+              note: "Use terminal form as the first filter before checking insulation, wire, and mounting dimensions."
+            }
+          ],
+          proof: [
+            ["Type", "R, S, FD, B"],
+            ["Insulation", "NY, D, V, NYD"],
+            ["Offline", "Bundled reference data"]
+          ]
+        },
+        context: {
+          kicker: "Right-click workflow",
+          title: "Parse selected specs from any webpage.",
+          summary: "Highlight terminal text, right-click, and send recognized values into the calculator.",
+          active: "Wire",
+          label: "Wire size",
+          input: "M6 ring terminal for 10 AWG cable",
+          chips: ["Use selection", "AWG 10", "M6", "ring"],
+          cards: [
+            {
+              eyebrow: "Wire range",
+              title: "AWG 10",
+              metrics: [
+                ["Wire range", "2.63-6.64 mm2"],
+                ["Color code", "Yellow", "yellow"],
+                ["Max current", "48 A"],
+                ["Match type", "Single AWG"]
+              ],
+              note: "Selected text can be parsed locally when the user chooses the right-click action."
+            }
+          ],
+          proof: [
+            
+          ],
+          extra: "M6 ring terminal for 10 AWG cable"
+        }
+      };
+
+      const screenKey = location.hash.replace("#", "") || "wire";
+      const screen = screens[screenKey] || screens.wire;
+      const tabs = ["Wire", "Stud", "Type", "Insulation"];
+
+      document.getElementById("kicker").textContent = screen.kicker;
+      document.getElementById("title").textContent = screen.title;
+      document.getElementById("summary").textContent = screen.summary;
+
+      if (screen.extra) {
+        document.getElementById("extra").innerHTML = `
+          <div class="selection-box">${screen.extra}</div>
+          <div class="context-menu">
+            <div>Copy</div>
+            <div class="active-menu">Calculate with Electri Terminal</div>
+            <div>Search with Google</div>
+          </div>
+        `;
+      }
+
+      document.getElementById("proofGrid").innerHTML = screen.proof
+        .map(([title, text]) => `<div class="proof"><strong>${title}</strong><span>${text}</span></div>`)
+        .join("");
+
+      document.getElementById("popup").innerHTML = `
+        <div class="popup-head">
+          <div class="brand-mini">
+            <img src="assets/logo.png" alt="">
+            <div><strong>Electri Terminal</strong><span>Selection Calculator</span></div>
+          </div>
+          <div class="reset">Reset</div>
+        </div>
+        <div class="tabs">
+          ${tabs.map((tab) => `<div class="tab ${tab === screen.active ? "active" : ""}">${tab}</div>`).join("")}
+        </div>
+        <div class="panel">
+          <div class="label">${screen.label}</div>
+          <div class="input">${screen.input}</div>
+          <div class="chips">${screen.chips.map((chip) => `<span class="chip">${chip}</span>`).join("")}</div>
+          ${screen.cards.map(renderCard).join("")}
+        </div>
+      `;
+
+      function renderCard(card) {
+        return `
+          <article class="card">
+            <div class="card-head">
+              <div>
+                <p class="eyebrow">${card.eyebrow}</p>
+                <h2>${card.title}</h2>
+              </div>
+              <div class="copy-btn">Copy</div>
+            </div>
+            <div class="metrics">
+              ${card.metrics.map(([label, value, swatch]) => `
+                <div class="metric">
+                  <span>${label}</span>
+                  <strong>${swatch ? `<i class="swatch ${swatch}"></i>` : ""}${value}</strong>
+                </div>
+              `).join("")}
+            </div>
+            <p class="note">${card.note}</p>
+          </article>
+        `;
+      }
+    </script>
+  </body>
+</html>

@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Electri Terminal Calculator</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <main class="shell" aria-label="Electri Terminal Calculator">
+      <header class="masthead">
+        <div class="brand">
+          <img class="brand-logo" src="assets/logo.png" alt="Electri Terminal Logo">
+          <div>
+            <h1>Electri Terminal</h1>
+            <p>Selection Calculator</p>
+          </div>
+        </div>
+        <button class="ghost-button" id="clearButton" type="button" title="Clear current input" aria-label="Clear current input">
+          <span aria-hidden="true">Reset</span>
+        </button>
+      </header>
+
+      <nav class="mode-tabs" aria-label="Calculator modes">
+        <button class="mode-tab is-active" type="button" data-mode="wire">Wire</button>
+        <button class="mode-tab" type="button" data-mode="stud">Stud</button>
+        <button class="mode-tab" type="button" data-mode="type">Type</button>
+        <button class="mode-tab" type="button" data-mode="insulation">Insulation</button>
+      </nav>
+
+      <section class="workspace">
+        <div class="input-row">
+          <label class="input-label" for="queryInput" id="queryLabel">Wire size</label>
+          <div class="input-wrap">
+            <input id="queryInput" type="text" autocomplete="off" spellcheck="false" placeholder="AWG 10 or 8 mm2">
+            <button class="copy-mini" id="pasteSelectionButton" type="button" hidden>Use selection</button>
+          </div>
+        </div>
+
+        <div class="chips" id="exampleChips" aria-label="Examples"></div>
+
+        <section class="result-pane" id="resultPane" aria-live="polite"></section>
+      </section>
+
+      <footer class="footer-actions">
+        <button class="link-button" type="button" data-url="https://electriterminal.com/selection-guide">Guide</button>
+        <button class="link-button" type="button" data-url="https://electriterminal.com/search">Search</button>
+        <button class="link-button accent-link" type="button" data-url="https://electriterminal.com/contact#request-quote">RFQ</button>
+      </footer>
+    </main>
+
+    <template id="resultTemplate">
+      <article class="result-card">
+        <div class="result-card-header">
+          <div>
+            <p class="eyebrow"></p>
+            <h2></h2>
+          </div>
+          <button class="copy-button" type="button">Copy</button>
+        </div>
+        <dl class="metric-grid"></dl>
+        <p class="result-note"></p>
+      </article>
+    </template>
+
+    <script type="module" src="popup.js"></script>
+  </body>
+</html>
